@@ -1,6 +1,6 @@
 # AI Multi-Tool Assistant
 
-Live Demo : multi-doc-rag-assistant-a8w79hnmy4ichefsewnpar.streamlit.app
+Live Demo : https://aimultitoolassistant-buwlazhywyhwqhua5v5fej.streamlit.app/
 
 An AI-powered assistant built with **LangChain**, **Google Gemini**, **Streamlit**, and **Docker**. The assistant can intelligently decide when to use external tools and provide natural language responses to user queries.
 
