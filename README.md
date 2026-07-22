@@ -1,67 +1,61 @@
-# AI Multi-Tool Assistant
+# 🤖 AI Multi-Tool Assistant
 
-Live Demo : https://aimultitoolassistant-buwlazhywyhwqhua5v5fej.streamlit.app/
+**Live Demo:**
+https://aimultitoolassistant-buwlazhywyhwqhua5v5fej.streamlit.app/
 
-An AI-powered assistant built with **LangChain**, **Google Gemini**, **Streamlit**, and **Docker**. The assistant can intelligently decide when to use external tools and provide natural language responses to user queries.
+An AI-powered multi-tool assistant built using **LangChain**, **Google Gemini**, **FastAPI**, **Streamlit**, and **Docker**. The assistant intelligently decides when to use external tools, executes them, and returns natural language responses to user queries.
 
 ---
 
-## Features
+## 🚀 Features
 
 * AI-powered conversations using Google Gemini
-* Tool calling with LangChain
-* Weather information lookup
-* GitHub repository search
-* Streamlit web interface
-* Dockerized for easy deployment
-* Error handling and fallback responses
+* LangChain Tool Calling Agent
+* Weather Information Retrieval
+* GitHub Repository Search
+* FastAPI REST API Backend
+* Streamlit Frontend Interface
+* Pydantic Request & Response Validation
+* Dockerized Deployment
+* Automatic API Documentation (Swagger UI)
+* Error Handling & Fallback Responses
 
 ---
 
-## Tech Stack
+## 🛠 Tech Stack
+
+### Backend
+
+* FastAPI
+* Pydantic
+* LangChain
+* Google Gemini
+
+### Frontend
+
+* Streamlit
+
+### DevOps
+
+* Docker
+
+### Utilities
 
 * Python
-* LangChain
-* Google Gemini API
-* Streamlit
-* Docker
 * Requests
 * Python Dotenv
 
 ---
 
-## Available Tools
-
-### Weather Tool
-
-The assistant can fetch weather information for a city.
-
-Example:
-
-```text
-What's the weather in Mumbai?
-```
-
-### GitHub Search Tool
-
-The assistant can search GitHub repositories based on a topic.
-
-Example:
-
-```text
-Find GitHub repositories about RAG
-```
-
----
-
-## Project Structure
+## 📂 Project Structure
 
 ```text
 AI_Multi_Tool_Assistant/
 │
-├── app.py
-├── agents.py
-├── tools.py
+├── app.py                 # Streamlit Frontend
+├── api.py                 # FastAPI Backend
+├── agents.py              # LangChain Agent Logic
+├── tools.py               # Custom Tools
 ├── requirements.txt
 ├── Dockerfile
 ├── .dockerignore
@@ -72,7 +66,91 @@ AI_Multi_Tool_Assistant/
 
 ---
 
-## Installation
+## 🔧 Available Tools
+
+### 🌤 Weather Tool
+
+Fetches real-time weather information for a city.
+
+**Example Queries**
+
+* What's the weather in Mumbai?
+* Weather in Surat
+
+---
+
+### 💻 GitHub Repository Search Tool
+
+Searches GitHub repositories by topic.
+
+**Example Queries**
+
+* Find GitHub repositories about RAG
+* Find GitHub repositories about machine learning
+
+---
+
+## 🧠 How It Works
+
+1. User submits a query.
+2. Gemini analyzes the request.
+3. LangChain determines whether a tool is required.
+4. If needed, the appropriate tool is executed.
+5. Tool output is sent back to Gemini.
+6. Gemini generates the final response.
+7. Response is returned through Streamlit or FastAPI.
+
+---
+
+## 📡 FastAPI Endpoints
+
+### Home
+
+```http
+GET /
+```
+
+Returns API status.
+
+### Health Check
+
+```http
+GET /health
+```
+
+Returns service health information.
+
+### Chat Endpoint
+
+```http
+POST /chat
+```
+
+Request:
+
+```json
+{
+  "query": "weather in surat"
+}
+```
+
+Response:
+
+```json
+{
+  "response": "Current weather in Surat..."
+}
+```
+
+### Swagger Documentation
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+## ⚙️ Installation
 
 ### Clone Repository
 
@@ -87,9 +165,9 @@ cd AI_Multi_Tool_Assistant
 python -m venv venv
 ```
 
-### Activate Virtual Environment
+### Activate Environment
 
-Windows:
+**Windows**
 
 ```bash
 venv\Scripts\activate
@@ -101,7 +179,7 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Environment Variables
+### Configure Environment Variables
 
 Create a `.env` file:
 
@@ -111,7 +189,9 @@ GOOGLE_API_KEY=your_api_key_here
 
 ---
 
-## Running Locally
+## ▶️ Running Locally
+
+### Streamlit Frontend
 
 ```bash
 streamlit run app.py
@@ -123,71 +203,66 @@ Open:
 http://localhost:8501
 ```
 
----
-
-## Docker Setup
-
-### Build Docker Image
+### FastAPI Backend
 
 ```bash
-docker build -t ai-multi-tool-assistant .
+uvicorn api:app --reload
 ```
 
-### Run Docker Container
-
-```bash
-docker run -p 8501:8501 --env-file .env ai-multi-tool-assistant
-```
-
----
-
-## How It Works
-
-1. User enters a query.
-2. Gemini decides whether a tool is needed.
-3. If a tool is required:
-
-   * LangChain generates a tool call.
-   * The selected tool executes.
-   * Tool output is returned to Gemini.
-4. Gemini generates the final response.
-5. The response is displayed in Streamlit.
-
----
-
-## Example Queries
+Open:
 
 ```text
-What's the weather in Delhi?
-
-Find GitHub repositories about machine learning.
-
-Find GitHub repositories about RAG.
-
-Who is Virat Kohli?
+http://localhost:8000/docs
 ```
 
 ---
 
-## Future Improvements
+## 🐳 Docker Setup
 
-* Multiple tool execution
-* Memory and conversation history
-* News search tool
-* Stock market tool
-* Deployment to cloud platforms
-* Authentication and user accounts
+### Build Image
+
+```bash
+docker build -t ai-agent-fastapi .
+```
+
+### Run Container
+
+```bash
+docker run -p 8000:8000 --env-file .env ai-agent-fastapi
+```
+
+Access:
+
+```text
+http://localhost:8000/docs
+```
 
 ---
 
-## Author
+## 🔮 Future Improvements
 
-Krish Rathod
+* LangGraph-based Multi-Agent Workflow
+* MCP Integration
+* Conversation Memory
+* Multi-Tool Execution
+* News Search Tool
+* Research Assistant Tool
+* Authentication & User Accounts
+* Cloud Deployment
 
-Built as a learning project to understand:
+---
 
+## 👨‍💻 Author
+
+**Krish Rathod**
+
+Built as a hands-on project to learn and implement:
+
+* Generative AI
 * LangChain Agents
 * Tool Calling
-* Streamlit
+* FastAPI
+* Pydantic
 * Docker
 * AI Application Development
+* REST API Development
